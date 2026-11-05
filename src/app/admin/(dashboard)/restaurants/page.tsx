@@ -693,7 +693,7 @@ export default function AdminRestaurantsPage() {
                     <option value="">None / General</option>
                     {categories.map((c) => (
                       <option key={c.id} value={c.id}>
-                        {c.emoji} {c.name}
+                        {c.name}
                       </option>
                     ))}
                   </select>

@@ -140,7 +140,7 @@ export default function CartDrawer() {
               </div>
             ) : (
               <div className="bg-emerald-50 border border-emerald-200/70 rounded-2xl p-2.5 px-3 flex items-center gap-2 text-xs font-bold text-emerald-800 shadow-xs">
-                <span className="text-sm">🎉</span>
+                <Sparkles className="w-4 h-4 text-emerald-600 flex-shrink-0" />
                 <span>Awesome! You unlocked <strong className="text-emerald-700 font-black">FREE Delivery</strong></span>
               </div>
             )}

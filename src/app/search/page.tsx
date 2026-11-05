@@ -21,6 +21,7 @@ import {
   Loader2,
   ChevronRight,
   TrendingUp,
+  Tag,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -403,8 +404,9 @@ function SearchContent() {
                             <span className="text-xs font-black text-[#202020]">{rest.rating}</span>
                           </div>
                           {rest.offer && (
-                            <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-r from-[#FF6B35] to-[#FF8C42] px-3.5 py-1 text-white text-xs font-black">
-                              🏷️ {rest.offer}
+                            <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-r from-[#FF6B35] to-[#FF8C42] px-3.5 py-1 text-white text-xs font-black flex items-center gap-1.5">
+                              <Tag className="w-3 h-3 text-white" />
+                              <span>{rest.offer}</span>
                             </div>
                           )}
                         </div>
@@ -459,11 +461,14 @@ function SearchContent() {
                           className="bg-white rounded-[26px] overflow-hidden border border-[#F0E4D8] shadow-premium shadow-premium-hover flex flex-col justify-between group transition-all duration-300"
                         >
                           {/* Image & Badges */}
-                          <div className="relative h-44 overflow-hidden flex-shrink-0 bg-gray-100">
+                          <Link
+                            href={dish.restaurantId ? `/restaurants/${dish.restaurantId}` : "#"}
+                            className="relative h-44 overflow-hidden flex-shrink-0 bg-gray-100 block group/img"
+                          >
                             <img
                               src={dish.imageUrl}
                               alt={dish.name}
-                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                              className="w-full h-full object-cover group-hover/img:scale-105 transition-transform duration-500"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
 
@@ -496,25 +501,31 @@ function SearchContent() {
                             </div>
 
                             {dish.isBestseller && (
-                              <div className="absolute top-3 right-3 bg-[#FF6B35] text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-md z-10">
-                                ⭐ Bestseller
+                              <div className="absolute top-3 right-3 bg-[#FF6B35] text-white text-[10px] font-black px-2.5 py-1 rounded-full shadow-md z-10 flex items-center gap-1">
+                                <Star className="w-2.5 h-2.5 fill-white text-white" />
+                                <span>Bestseller</span>
                               </div>
                             )}
 
                             <div className="absolute bottom-3 left-3 bg-white/95 backdrop-blur-md rounded-xl px-2.5 py-1 text-xs font-black text-[#202020] shadow-sm">
                               ₹{dish.price}
                             </div>
-                          </div>
+                          </Link>
 
                           {/* Content */}
                           <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
                             <div>
-                              <h4 className="font-black text-[#202020] text-sm group-hover:text-[#FF6B35] transition-colors line-clamp-1">
-                                {dish.name}
-                              </h4>
-                              <p className="text-[11px] text-gray-400 font-bold mt-0.5 line-clamp-1">
-                                {dish.restaurantName}
-                              </p>
+                              <Link
+                                href={dish.restaurantId ? `/restaurants/${dish.restaurantId}` : "#"}
+                                className="block group/link"
+                              >
+                                <h4 className="font-black text-[#202020] text-sm group-hover/link:text-[#FF6B35] transition-colors line-clamp-1">
+                                  {dish.name}
+                                </h4>
+                                <p className="text-[11px] text-gray-400 font-bold mt-0.5 line-clamp-1 hover:text-[#FF6B35] transition-colors">
+                                  {dish.restaurantName}
+                                </p>
+                              </Link>
                               {dish.description && (
                                 <p className="text-xs text-gray-500 line-clamp-2 mt-1.5 font-medium leading-relaxed">
                                   {dish.description}

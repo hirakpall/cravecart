@@ -20,6 +20,7 @@ import {
   Loader2,
   Sparkles,
   Zap,
+  Tag,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -298,7 +299,7 @@ export default function RestaurantDetailPage({ params }: RestaurantDetailPagePro
           {restaurant.offer && (
             <div className="px-6 py-3 bg-gradient-to-r from-orange-50 via-white to-orange-50 border-t border-orange-100 flex items-center justify-between text-xs font-black text-[#FF6B35]">
               <div className="flex items-center gap-2">
-                <span>🏷️</span>
+                <Tag className="w-3.5 h-3.5 text-[#FF6B35] flex-shrink-0" />
                 <span className="uppercase tracking-wider">{restaurant.offer}</span>
               </div>
               <span className="text-[11px] text-gray-500 font-semibold">
@@ -433,8 +434,9 @@ export default function RestaurantDetailPage({ params }: RestaurantDetailPagePro
                       </div>
 
                       {dish.isBestseller && (
-                        <div className="absolute top-3 right-3 bg-[#FF6B35] text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-md z-10">
-                          ⭐ Bestseller
+                        <div className="absolute top-3 right-3 bg-[#FF6B35] text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-md z-10 flex items-center gap-1">
+                          <Star className="w-2.5 h-2.5 fill-white text-white flex-shrink-0" />
+                          <span>Bestseller</span>
                         </div>
                       )}
 

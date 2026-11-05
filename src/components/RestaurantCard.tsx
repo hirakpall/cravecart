@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Star, Clock, Zap, TrendingUp, Sparkles, ArrowRight } from "lucide-react";
+import { Star, Clock, Zap, TrendingUp, Sparkles, ArrowRight, Tag } from "lucide-react";
 import type { Restaurant } from "@/lib/data";
 
 interface RestaurantCardProps {
@@ -75,7 +75,7 @@ export default function RestaurantCard({
         {offer && (
           <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-r from-[#FF6B35]/95 to-[#FF8C42]/95 backdrop-blur-sm px-3.5 py-1.5 flex items-center justify-between text-white text-xs font-black tracking-wide">
             <span className="flex items-center gap-1.5">
-              <span>🏷️</span>
+              <Tag className="w-3.5 h-3.5 text-white flex-shrink-0" />
               <span className="uppercase">{offer}</span>
             </span>
             <span className="text-[10px] opacity-80 uppercase tracking-widest">

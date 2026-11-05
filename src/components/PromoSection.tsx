@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useEffect, useState } from "react";
-import { ArrowRight, Tag } from "lucide-react";
+import { ArrowRight, Tag, Zap, Gift, Users } from "lucide-react";
 
 export default function PromoSection() {
   const [visible, setVisible] = useState(false);
@@ -107,38 +107,43 @@ export default function PromoSection() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
           {[
             {
-              emoji: "🚀",
+              icon: Zap,
               title: "Free Delivery",
               desc: "On your first 3 orders above ₹199",
               bg: "bg-blue-50",
               border: "border-blue-100",
+              iconBg: "bg-blue-100",
               color: "text-blue-600",
             },
             {
-              emoji: "🎂",
+              icon: Gift,
               title: "Birthday Treats",
               desc: "Special 20% off on your birthday month",
               bg: "bg-pink-50",
               border: "border-pink-100",
+              iconBg: "bg-pink-100",
               color: "text-pink-600",
             },
             {
-              emoji: "👥",
+              icon: Users,
               title: "Refer & Earn",
               desc: "Get ₹100 for every friend you refer",
-              bg: "bg-green-50",
-              border: "border-green-100",
-              color: "text-green-600",
+              bg: "bg-emerald-50",
+              border: "border-emerald-100",
+              iconBg: "bg-emerald-100",
+              color: "text-emerald-600",
             },
           ].map((item) => (
             <div
               key={item.title}
               className={`${item.bg} ${item.border} border rounded-2xl p-5 flex items-center gap-4 cursor-pointer hover:shadow-md transition-all duration-200 hover:-translate-y-0.5`}
             >
-              <span className="text-3xl flex-shrink-0">{item.emoji}</span>
+              <div className={`w-11 h-11 rounded-xl ${item.iconBg} ${item.color} flex items-center justify-center flex-shrink-0 shadow-2xs`}>
+                <item.icon className="w-5 h-5" />
+              </div>
               <div>
                 <h3 className={`font-bold text-sm ${item.color}`}>{item.title}</h3>
-                <p className="text-xs text-gray-500 mt-0.5">{item.desc}</p>
+                <p className="text-xs text-gray-500 mt-0.5 font-medium">{item.desc}</p>
               </div>
             </div>
           ))}

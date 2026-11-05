@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useEffect, useState } from "react";
-import { Search, Flame, Sparkles } from "lucide-react";
+import { Search, Flame, Sparkles, Star } from "lucide-react";
 import { popularDishes as fallbackDishes, type Dish } from "@/lib/data";
 import DishCard from "./DishCard";
 
@@ -90,7 +90,28 @@ export default function PopularDishesSection({
                     : "bg-white border border-[#F0E4D8] text-gray-700 hover:border-[#FF6B35] hover:text-[#FF6B35]"
                 }`}
               >
-                {f === "Veg" ? "🥬 Veg Only" : f === "Non-Veg" ? "🍗 Non-Veg" : f === "Bestseller" ? "⭐ Bestseller" : "All Dishes"}
+                {f === "Veg" ? (
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="veg-indicator flex-shrink-0">
+                      <span className="veg-indicator-dot" />
+                    </span>
+                    <span>Veg Only</span>
+                  </span>
+                ) : f === "Non-Veg" ? (
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="nonveg-indicator flex-shrink-0">
+                      <span className="nonveg-indicator-triangle" />
+                    </span>
+                    <span>Non-Veg</span>
+                  </span>
+                ) : f === "Bestseller" ? (
+                  <span className="inline-flex items-center gap-1.5">
+                    <Star className="w-3.5 h-3.5 fill-current flex-shrink-0" />
+                    <span>Bestseller</span>
+                  </span>
+                ) : (
+                  <span>All Dishes</span>
+                )}
               </button>
             ))}
           </div>

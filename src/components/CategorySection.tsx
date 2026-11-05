@@ -96,11 +96,6 @@ export default function CategorySection({
                       className="w-full h-full object-cover rounded-full group-hover:scale-110 transition-transform duration-300"
                     />
                   </div>
-
-                  {/* Floating Emoji Badge */}
-                  <span className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-white shadow-md border border-gray-100 flex items-center justify-center text-sm">
-                    {cat.emoji}
-                  </span>
                 </div>
 
                 {/* Category Label */}

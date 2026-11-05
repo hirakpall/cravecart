@@ -15,6 +15,7 @@ import {
   ChevronDown,
   Loader2,
   AlertCircle,
+  Star,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import ImageUploader from "@/components/admin/ImageUploader";
@@ -500,7 +501,7 @@ function MenuContent() {
               <option value="all">All Categories</option>
               {categories.map((c) => (
                 <option key={c.id} value={c.id}>
-                  {c.emoji} {c.name}
+                  {c.name}
                 </option>
               ))}
             </select>
@@ -644,7 +645,6 @@ function MenuContent() {
                       {/* Category */}
                       <td className="py-4 px-6">
                         <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-gray-100 text-gray-700 font-semibold text-[11px]">
-                          <span>{item.category?.emoji}</span>
                           <span>{item.category?.name || "Category"}</span>
                         </span>
                       </td>
@@ -658,8 +658,8 @@ function MenuContent() {
                       <td className="py-4 px-6">
                         <div className="flex items-center gap-1 flex-wrap max-w-[140px]">
                           {item.is_bestseller && (
-                            <span className="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">
-                              ★ Bestseller
+                            <span className="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold flex items-center gap-0.5">
+                              <Star className="w-2.5 h-2.5 fill-current" /> Bestseller
                             </span>
                           )}
                           {item.is_spicy && (
@@ -823,7 +823,7 @@ function MenuContent() {
                     <option value="">Select Category</option>
                     {categories.map((c) => (
                       <option key={c.id} value={c.id}>
-                        {c.emoji} {c.name}
+                        {c.name}
                       </option>
                     ))}
                   </select>

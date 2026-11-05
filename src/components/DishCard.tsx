@@ -85,7 +85,7 @@ export default function DishCard({ dish, index, visible }: DishCardProps) {
           {/* Bestseller Badge */}
           {dish.isBestseller && (
             <div className="absolute top-3 right-3 bg-[#FF6B35] text-white text-[10px] font-black px-2.5 py-1 rounded-full shadow-md z-10 flex items-center gap-1">
-              <span>⭐</span>
+              <Star className="w-3 h-3 fill-white text-white flex-shrink-0" />
               <span>Bestseller</span>
             </div>
           )}

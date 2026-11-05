@@ -358,7 +358,14 @@ export default function Navbar() {
                           {searchResults.dishes.slice(0, 4).map((d) => (
                             <button
                               key={d.id}
-                              onClick={() => handleSuggestionClick(d.name)}
+                              onClick={() => {
+                                setSuggestionsOpen(false);
+                                if (d.restaurantId) {
+                                  router.push(`/restaurants/${d.restaurantId}`);
+                                } else {
+                                  handleSuggestionClick(d.name);
+                                }
+                              }}
                               className="w-full flex items-center gap-3 p-2 rounded-2xl hover:bg-orange-50/70 transition-colors text-left group"
                             >
                               <img
@@ -616,27 +623,100 @@ export default function Navbar() {
               </form>
 
               {/* Suggestions */}
-              {suggestionsOpen && searchResults && searchResults.totalMatches > 0 && (
+              {suggestionsOpen && searchResults && (
                 <div className="mt-2 bg-white rounded-2xl border border-gray-100 shadow-md p-2 space-y-2">
-                  <div className="text-[10px] font-extrabold text-gray-400 uppercase px-2">
-                    Found {searchResults.totalMatches} matches
-                  </div>
-                  {searchResults.dishes.slice(0, 3).map((d) => (
-                    <button
-                      key={d.id}
-                      onClick={() => handleSuggestionClick(d.name)}
-                      className="w-full text-left flex items-center justify-between p-2 rounded-xl hover:bg-orange-50 text-xs font-bold text-[#202020]"
-                    >
-                      <span className="truncate">{d.name}</span>
-                      <span className="text-[#FF6B35] font-black">₹{d.price}</span>
-                    </button>
-                  ))}
-                  <button
-                    onClick={() => handleSuggestionClick()}
-                    className="w-full py-2 bg-orange-50 text-[#FF6B35] text-xs font-bold rounded-xl text-center"
-                  >
-                    View all {searchResults.totalMatches} results &rarr;
-                  </button>
+                  {searchResults.totalMatches > 0 ? (
+                    <>
+                      <div className="text-[10px] font-extrabold text-gray-400 uppercase px-2">
+                        Found {searchResults.totalMatches} matches
+                      </div>
+
+                      {/* Restaurants in mobile dropdown */}
+                      {searchResults.restaurants.length > 0 && (
+                        <div className="space-y-1">
+                          <div className="text-[10px] font-bold text-gray-400 px-2 uppercase">Restaurants</div>
+                          {searchResults.restaurants.slice(0, 2).map((r) => (
+                            <button
+                              key={r.id}
+                              onClick={() => {
+                                setSuggestionsOpen(false);
+                                setMobileOpen(false);
+                                router.push(`/restaurants/${r.id}`);
+                              }}
+                              className="w-full text-left flex items-center gap-2.5 p-2 rounded-xl hover:bg-orange-50 text-xs font-bold text-[#202020] group"
+                            >
+                              <img
+                                src={r.imageUrl}
+                                alt={r.name}
+                                className="w-8 h-8 rounded-lg object-cover flex-shrink-0"
+                              />
+                              <div className="flex-1 min-w-0">
+                                <div className="truncate text-xs font-bold group-hover:text-[#FF6B35]">{r.name}</div>
+                                <div className="text-[10px] text-gray-400 truncate">{r.cuisine}</div>
+                              </div>
+                              <div className="flex items-center gap-0.5 text-[10px] font-bold text-gray-700 bg-gray-50 px-1.5 py-0.5 rounded">
+                                <Star className="w-2.5 h-2.5 fill-[#FF6B35] text-[#FF6B35]" />
+                                <span>{r.rating}</span>
+                              </div>
+                            </button>
+                          ))}
+                        </div>
+                      )}
+
+                      {/* Dishes in mobile dropdown */}
+                      {searchResults.dishes.length > 0 && (
+                        <div className="space-y-1">
+                          <div className="text-[10px] font-bold text-gray-400 px-2 uppercase">Dishes</div>
+                          {searchResults.dishes.slice(0, 3).map((d) => (
+                            <button
+                              key={d.id}
+                              onClick={() => {
+                                setSuggestionsOpen(false);
+                                setMobileOpen(false);
+                                if (d.restaurantId) {
+                                  router.push(`/restaurants/${d.restaurantId}`);
+                                } else {
+                                  handleSuggestionClick(d.name);
+                                }
+                              }}
+                              className="w-full text-left flex items-center justify-between p-2 rounded-xl hover:bg-orange-50 text-xs font-bold text-[#202020] group"
+                            >
+                              <div className="flex items-center gap-2 truncate">
+                                {d.isVeg ? (
+                                  <span className="veg-indicator flex-shrink-0">
+                                    <span className="veg-indicator-dot" />
+                                  </span>
+                                ) : (
+                                  <span className="nonveg-indicator flex-shrink-0">
+                                    <span className="nonveg-indicator-triangle" />
+                                  </span>
+                                )}
+                                <span className="truncate group-hover:text-[#FF6B35]">{d.name}</span>
+                              </div>
+                              <span className="text-[#FF6B35] font-black flex-shrink-0 ml-2">₹{d.price}</span>
+                            </button>
+                          ))}
+                        </div>
+                      )}
+
+                      <button
+                        onClick={() => handleSuggestionClick()}
+                        className="w-full py-2 bg-orange-50 text-[#FF6B35] text-xs font-bold rounded-xl text-center hover:bg-orange-100 transition-colors"
+                      >
+                        View all {searchResults.totalMatches} results &rarr;
+                      </button>
+                    </>
+                  ) : (
+                    <div className="p-4 text-center">
+                      <p className="text-xs font-bold text-gray-600">No direct matches for "{searchQuery}"</p>
+                      <button
+                        onClick={() => handleSuggestionClick()}
+                        className="mt-2 text-xs font-bold text-[#FF6B35] hover:underline"
+                      >
+                        Search all results
+                      </button>
+                    </div>
+                  )}
                 </div>
               )}
             </div>
