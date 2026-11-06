@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useEffect, useState } from "react";
-import { Zap, Sprout, ShieldCheck, Store } from "lucide-react";
+import { Zap, Sprout, ShieldCheck, Store, Star } from "lucide-react";
 
 const features = [
   {
@@ -68,13 +68,13 @@ export default function WhySection() {
             visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}
         >
-          <div className="inline-flex items-center gap-2 bg-orange-50 rounded-full px-4 py-1.5 mb-4">
-            <span className="text-sm font-semibold text-[#FF6B35]">Our Promise</span>
+          <div className="inline-flex items-center gap-2 bg-[#FFF1EA] border border-[#FF6B35]/20 rounded-full px-4 py-1.5 mb-4">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#FF6B35]">Our Promise</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-black text-[#202020] mb-4">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#202020] mb-4 font-display">
             Why Choose CraveCart?
           </h2>
-          <p className="text-gray-500 max-w-xl mx-auto leading-relaxed">
+          <p className="text-[#6B7280] max-w-xl mx-auto leading-relaxed text-sm sm:text-base">
             We obsess over every detail — from restaurant selection to your doorstep — so you
             always have an experience worth coming back for.
           </p>
@@ -142,12 +142,15 @@ export default function WhySection() {
           {[
             { number: "2M+", label: "Happy Customers" },
             { number: "50K+", label: "Orders per Day" },
-            { number: "4.8★", label: "App Store Rating" },
+            { number: "4.8", hasStar: true, label: "Customer Rating" },
             { number: "25 min", label: "Avg. Delivery Time" },
           ].map((item) => (
             <div key={item.label} className="text-center">
-              <div className="text-3xl font-black gradient-text">{item.number}</div>
-              <div className="text-sm text-gray-500 mt-1">{item.label}</div>
+              <div className="text-3xl font-black text-[#FF6B35] font-display flex items-center justify-center gap-1">
+                <span>{item.number}</span>
+                {item.hasStar && <Star className="w-5 h-5 fill-[#FF6B35] text-[#FF6B35]" />}
+              </div>
+              <div className="text-xs text-[#6B7280] font-medium mt-1">{item.label}</div>
             </div>
           ))}
         </div>

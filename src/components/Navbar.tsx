@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import {
   MapPin,
   Search,
@@ -29,13 +29,15 @@ import { useAuth } from "@/context/AuthContext";
 import { searchCraveCart, type SearchResults } from "@/lib/search";
 
 const NAV_LINKS = [
-  { label: "Restaurants", href: "/#restaurants" },
-  { label: "Offers", href: "/#promo" },
-  { label: "Why CraveCart", href: "/#why-cravecart" },
+  { label: "Home", href: "/" },
+  { label: "Restaurants", href: "/search" },
+  { label: "Track Order", href: "/my-orders" },
+  { label: "My Orders", href: "/my-orders" },
 ];
 
 export default function Navbar() {
   const router = useRouter();
+  const pathname = usePathname();
   const { totalCount, totalPrice, openCart } = useCart();
   const { user, profile, signOut, loading: authLoading } = useAuth();
 
@@ -186,87 +188,49 @@ export default function Navbar() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between gap-2 sm:gap-4">
-            {/* Left: Brand Logo & Location */}
-            <div className="flex items-center gap-4 sm:gap-6 flex-shrink-0">
+            {/* Left: Brand Logo & Primary Nav Links */}
+            <div className="flex items-center gap-6 lg:gap-8 flex-shrink-0">
               {/* Logo */}
               <Link href="/" className="flex items-center gap-2.5 group">
-                <div className="relative w-10 h-10 rounded-2xl bg-orange-gradient flex items-center justify-center shadow-glow group-hover:scale-105 transition-all duration-200">
-                  <Flame className="w-5 h-5 text-white animate-pulse" />
-                  <UtensilsCrossed className="w-3.5 h-3.5 text-white/80 absolute -bottom-0.5 -right-0.5" />
+                <div className="w-9 h-9 rounded-full bg-[#FF6B35] flex items-center justify-center text-white font-extrabold text-base shadow-sm group-hover:scale-105 transition-transform duration-200">
+                  <span className="font-display">C</span>
                 </div>
-                <div className="flex flex-col leading-tight">
-                  <span className="text-xl sm:text-2xl font-black tracking-tight text-[#202020]">
-                    CRAVE<span className="text-[#FF6B35]">CART</span>
-                  </span>
-                  <span className="text-[9px] text-[#FF6B35] font-extrabold tracking-widest uppercase">
-                    Delivered Fresh
-                  </span>
-                </div>
+                <span className="text-xl sm:text-2xl font-black tracking-tight text-[#202020] font-display">
+                  Crave<span className="text-[#FF6B35]">Cart</span>
+                </span>
               </Link>
 
-              {/* Location Selector Pill — Desktop & Tablet */}
-              <div className="hidden md:block relative" ref={locationRef}>
-                <button
-                  onClick={() => setLocationOpen(!locationOpen)}
-                  className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#F0E4D8] hover:border-[#FF6B35]/50 hover:bg-orange-50/40 transition-all duration-150 shadow-2xs group"
-                >
-                  <div className="w-6 h-6 rounded-full bg-orange-100 flex items-center justify-center text-[#FF6B35] flex-shrink-0">
-                    <MapPin className="w-3.5 h-3.5" />
-                  </div>
-                  <div className="text-left">
-                    <div className="text-[10px] text-gray-400 font-bold uppercase tracking-wider leading-none">
-                      Deliver to
-                    </div>
-                    <div className="text-xs font-black text-[#202020] flex items-center gap-1 mt-0.5">
-                      <span>{location}</span>
-                      <ChevronDown
-                        className={`w-3 h-3 text-gray-400 transition-transform duration-200 ${
-                          locationOpen ? "rotate-180" : ""
-                        }`}
-                      />
-                    </div>
-                  </div>
-                </button>
-
-                {locationOpen && (
-                  <div className="absolute top-full left-0 mt-2 w-56 bg-white rounded-2xl shadow-premium border border-gray-100 overflow-hidden z-50 animate-scale-in">
-                    <div className="p-2">
-                      <div className="text-[10px] text-gray-400 font-extrabold px-3 py-1.5 uppercase tracking-wider">
-                        Select Delivery City
-                      </div>
-                      {cities.map((city) => (
-                        <button
-                          key={city}
-                          onClick={() => {
-                            setLocation(city);
-                            setLocationOpen(false);
-                          }}
-                          className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold transition-colors ${
-                            location === city
-                              ? "bg-orange-50 text-[#FF6B35]"
-                              : "text-[#202020] hover:bg-gray-50"
-                          }`}
-                        >
-                          <span className="flex items-center gap-2">
-                            <MapPin className="w-3.5 h-3.5 opacity-60" />
-                            {city}
-                          </span>
-                          {location === city && <Check className="w-3.5 h-3.5" />}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
+              {/* Primary Navigation Links (Desktop) */}
+              <nav className="hidden md:flex items-center gap-5 lg:gap-7">
+                {NAV_LINKS.map((link) => {
+                  const isActive =
+                    link.href === "/"
+                      ? pathname === "/"
+                      : pathname.startsWith(link.href);
+                  return (
+                    <Link
+                      key={link.label}
+                      href={link.href}
+                      className={`text-sm font-medium transition-colors ${
+                        isActive
+                          ? "text-[#FF6B35] font-semibold"
+                          : "text-[#202020] hover:text-[#FF6B35]"
+                      }`}
+                    >
+                      {link.label}
+                    </Link>
+                  );
+                })}
+              </nav>
             </div>
 
             {/* Center: Live Search Bar (Desktop) */}
             <div
-              className="hidden lg:flex flex-1 max-w-md mx-4 relative"
+              className="hidden sm:flex flex-1 max-w-xs lg:max-w-md mx-3 lg:mx-6 relative"
               ref={searchContainerRef}
             >
               <form onSubmit={handleSearchSubmit} className="relative w-full">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                 <input
                   type="text"
                   value={searchQuery}
@@ -276,13 +240,13 @@ export default function Navbar() {
                       setSuggestionsOpen(true);
                     }
                   }}
-                  placeholder="Search restaurants, dishes, cuisines..."
-                  className="w-full pl-11 pr-10 py-2.5 rounded-full bg-white border border-[#F0E4D8] text-xs font-semibold text-[#202020] placeholder:text-gray-400 focus:outline-none focus:border-[#FF6B35] focus:ring-4 focus:ring-[#FF6B35]/10 shadow-2xs transition-all"
+                  placeholder="Search for restaurants or food..."
+                  className="w-full pl-10 pr-9 py-2 rounded-full bg-white sm:bg-[#FFF9F3] border border-[#F0E4D8] text-xs font-medium text-[#202020] placeholder:text-gray-400 focus:outline-none focus:bg-white focus:border-[#FF6B35] focus:ring-2 focus:ring-[#FF6B35]/20 shadow-xs transition-all"
                 />
 
-                <div className="absolute right-3.5 top-1/2 -translate-y-1/2 flex items-center">
+                <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center">
                   {searchLoading ? (
-                    <Loader2 className="w-4 h-4 text-[#FF6B35] animate-spin" />
+                    <Loader2 className="w-3.5 h-3.5 text-[#FF6B35] animate-spin" />
                   ) : searchQuery ? (
                     <button
                       type="button"
@@ -430,42 +394,19 @@ export default function Navbar() {
               )}
             </div>
 
-            {/* Right Actions: Links, Cart Pill, User Pill, Mobile Hamburger */}
-            <div className="flex items-center gap-2.5 sm:gap-3">
-              {/* Nav links — Desktop */}
-              <nav className="hidden xl:flex items-center gap-1">
-                {NAV_LINKS.map((link) => (
-                  <Link
-                    key={link.label}
-                    href={link.href}
-                    className="px-3.5 py-1.5 rounded-full text-xs font-bold text-gray-600 hover:text-[#FF6B35] hover:bg-orange-50/60 transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-              </nav>
-
-              {/* Cart Pill Button */}
+            {/* Right Actions: Cart, User Profile / Auth, Mobile Hamburger */}
+            <div className="flex items-center gap-2.5 sm:gap-3 flex-shrink-0">
+              {/* Cart Button */}
               <button
                 onClick={openCart}
-                className={`relative flex items-center gap-2 px-3.5 py-2 rounded-full font-bold text-xs transition-all duration-200 ${
-                  totalCount > 0
-                    ? "btn-primary text-white shadow-glow"
-                    : "bg-white border border-[#F0E4D8] text-gray-700 hover:border-[#FF6B35] hover:text-[#FF6B35] shadow-2xs"
-                }`}
+                className="relative p-2 sm:p-2.5 rounded-full bg-white border border-[#F0E4D8] hover:border-[#FF6B35] text-[#202020] hover:text-[#FF6B35] transition-all shadow-xs"
                 aria-label="Open Cart"
               >
-                <ShoppingCart className="w-4 h-4 flex-shrink-0" />
-                {totalCount > 0 ? (
-                  <span className="flex items-center gap-1.5 font-black">
-                    <span>
-                      {totalCount} {totalCount === 1 ? "item" : "items"}
-                    </span>
-                    <span>•</span>
-                    <span>₹{totalPrice}</span>
+                <ShoppingCart className="w-5 h-5" />
+                {totalCount > 0 && (
+                  <span className="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-[#FF6B35] text-white text-[11px] font-bold flex items-center justify-center shadow-xs">
+                    {totalCount}
                   </span>
-                ) : (
-                  <span className="hidden sm:inline font-semibold">Cart</span>
                 )}
               </button>
 
@@ -553,13 +494,13 @@ export default function Navbar() {
                 <div className="hidden sm:flex items-center gap-2">
                   <Link
                     href="/login"
-                    className="px-3.5 py-2 text-xs font-bold text-gray-700 hover:text-[#FF6B35] transition-colors"
+                    className="px-4 py-2 text-sm font-semibold text-[#202020] hover:text-[#FF6B35] transition-colors"
                   >
-                    Log In
+                    Login
                   </Link>
                   <Link
                     href="/signup"
-                    className="px-4 py-2 btn-primary text-white text-xs font-bold rounded-full shadow-glow"
+                    className="px-5 py-2 text-sm font-semibold text-white bg-[#FF6B35] hover:bg-[#E85A26] rounded-full shadow-xs hover:shadow transition-all"
                   >
                     Sign Up
                   </Link>
@@ -568,7 +509,7 @@ export default function Navbar() {
 
               {/* Mobile Hamburger Button */}
               <button
-                className="lg:hidden p-2 rounded-full bg-white border border-[#F0E4D8] text-[#202020] hover:text-[#FF6B35] hover:border-[#FF6B35] transition-colors shadow-2xs"
+                className="md:hidden p-2 rounded-full bg-white border border-[#F0E4D8] text-[#202020] hover:text-[#FF6B35] hover:border-[#FF6B35] transition-colors shadow-2xs"
                 onClick={() => setMobileOpen(!mobileOpen)}
                 aria-label="Toggle menu"
               >
@@ -581,7 +522,7 @@ export default function Navbar() {
 
       {/* Mobile Navigation Drawer */}
       <div
-        className={`fixed inset-0 z-40 lg:hidden transition-all duration-300 ${
+        className={`fixed inset-0 z-40 md:hidden transition-all duration-300 ${
           mobileOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
       >

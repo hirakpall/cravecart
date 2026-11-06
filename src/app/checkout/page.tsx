@@ -346,12 +346,30 @@ export default function CheckoutPage() {
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-16">
         {/* Navigation Breadcrumb */}
-        <div className="mb-6 flex items-center gap-2 text-xs text-gray-500">
+        <div className="mb-4 flex items-center gap-2 text-xs text-gray-500">
           <Link href="/" className="hover:text-[#FF6B35] transition-colors">
             Home
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-gray-300" />
-          <span className="font-bold text-[#202020]">Checkout &amp; Order Placement</span>
+          <span className="font-semibold text-[#202020]">Checkout</span>
+        </div>
+
+        {/* Top Step Progress Bar (Reference Style) */}
+        <div className="flex items-center justify-center gap-3 sm:gap-6 mb-8 max-w-md mx-auto">
+          <div className="flex items-center gap-2">
+            <span className="w-6 h-6 rounded-full bg-[#FF6B35] text-white flex items-center justify-center text-xs font-bold">1</span>
+            <span className="text-xs font-bold text-[#FF6B35]">Delivery</span>
+          </div>
+          <div className="w-8 sm:w-12 h-px bg-[#F0E4D8]" />
+          <div className="flex items-center gap-2">
+            <span className="w-6 h-6 rounded-full bg-[#FF6B35] text-white flex items-center justify-center text-xs font-bold">2</span>
+            <span className="text-xs font-bold text-[#FF6B35]">Payment</span>
+          </div>
+          <div className="w-8 sm:w-12 h-px bg-[#F0E4D8]" />
+          <div className="flex items-center gap-2">
+            <span className="w-6 h-6 rounded-full bg-gray-200 text-gray-500 flex items-center justify-center text-xs font-bold">3</span>
+            <span className="text-xs font-medium text-gray-500">Confirm</span>
+          </div>
         </div>
 
         {/* Global Error Alert */}
@@ -424,69 +442,25 @@ export default function CheckoutPage() {
             </div>
 
             {/* 3. Payment Method */}
-            <div className="bg-white rounded-[28px] p-6 sm:p-7 border border-[#F0E4D8] shadow-premium space-y-4">
-              <div className="flex items-center gap-3 pb-3.5 border-b border-[#F5EBE1]">
-                <div className="w-10 h-10 rounded-2xl bg-orange-50 flex items-center justify-center text-[#FF6B35] shadow-xs">
-                  <Banknote className="w-5 h-5" />
-                </div>
-                <div>
-                  <h2 className="text-lg font-black text-[#202020] tracking-tight">Payment Method</h2>
-                  <p className="text-xs text-gray-500">Safe, guaranteed, and verified payment settlement</p>
-                </div>
-              </div>
+            <div className="bg-white rounded-2xl p-5 sm:p-6 border border-[#F0E4D8] shadow-xs space-y-4">
+              <h2 className="text-base font-bold text-[#202020] font-display">
+                Payment Method
+              </h2>
 
-              {/* Option A: Cash on Delivery (ACTIVE) */}
-              <div className="p-4 sm:p-5 rounded-2xl border-2 border-[#FF6B35] bg-gradient-to-r from-orange-50/40 via-amber-50/20 to-orange-50/40 relative shadow-xs">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3.5">
-                    <div className="w-12 h-12 rounded-2xl bg-emerald-500 text-white flex items-center justify-center font-bold shadow-md shadow-emerald-500/20 flex-shrink-0">
-                      <Banknote className="w-6 h-6" />
+              {/* Cash on Delivery (Reference Style) */}
+              <div className="p-4 rounded-xl border-2 border-[#FF6B35] bg-[#FFF9F3] flex items-center justify-between">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-5 h-5 rounded-full border-4 border-[#FF6B35] bg-white flex items-center justify-center flex-shrink-0" />
+                  <div>
+                    <div className="text-sm font-bold text-[#202020] font-display">
+                      Cash on Delivery
                     </div>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-sm font-black text-[#202020]">
-                          Cash on Delivery (COD)
-                        </span>
-                        <span className="bg-emerald-600 text-white text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider">
-                          Active &amp; Ready
-                        </span>
-                      </div>
-                      <p className="text-xs text-gray-600 mt-1">
-                        Pay comfortably with cash or any UPI QR code right at your doorstep.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="w-6 h-6 rounded-full bg-[#FF6B35] text-white flex items-center justify-center shadow-xs flex-shrink-0">
-                    <CheckCircle2 className="w-4 h-4" />
+                    <p className="text-xs text-[#6B7280]">
+                      Pay when your order arrives
+                    </p>
                   </div>
                 </div>
-              </div>
-
-              {/* Option B: Online Payment Gateway (COMING SOON) */}
-              <div className="p-4 sm:p-5 rounded-2xl border border-gray-200 bg-gray-50/60 opacity-80">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3.5">
-                    <div className="w-12 h-12 rounded-2xl bg-gray-200 text-gray-400 flex items-center justify-center flex-shrink-0">
-                      <CreditCard className="w-6 h-6" />
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-sm font-bold text-gray-600">
-                          Online UPI / Cards / NetBanking
-                        </span>
-                        <span className="bg-amber-100 text-amber-900 text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider">
-                          Coming Soon
-                        </span>
-                      </div>
-                      <p className="text-xs text-gray-400 mt-1">
-                        Razorpay card and instant UPI gateway is currently undergoing scheduled compliance.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="w-5 h-5 rounded-full border border-gray-300 bg-white flex-shrink-0" />
-                </div>
+                <Banknote className="w-5 h-5 text-[#FF6B35]" />
               </div>
             </div>
           </div>
@@ -680,27 +654,21 @@ export default function CheckoutPage() {
                 </span>
               </div>
 
-              {/* Place Order CTA Button */}
+              {/* Place Order CTA Button (Reference Style) */}
               <button
                 type="button"
                 onClick={handlePlaceOrder}
                 disabled={submitting || !selectedAddress}
-                className="w-full py-4.5 btn-primary text-white font-black text-base rounded-2xl flex items-center justify-between px-6 shadow-xl shadow-orange-500/30 hover:shadow-orange-500/40 active:scale-[0.98] transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none"
+                className="w-full py-4 bg-[#FF6B35] hover:bg-[#E85A26] text-white font-bold text-base rounded-full flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none font-display"
               >
-                <span>Total: ₹{grandTotal.toFixed(2)}</span>
-                <span className="flex items-center gap-2">
-                  {submitting ? (
-                    <>
-                      <Loader2 className="w-5 h-5 animate-spin" />
-                      Creating Order...
-                    </>
-                  ) : (
-                    <>
-                      Place Order (COD)
-                      <ChevronRight className="w-5 h-5" />
-                    </>
-                  )}
-                </span>
+                {submitting ? (
+                  <>
+                    <Loader2 className="w-5 h-5 animate-spin" />
+                    <span>Placing Order...</span>
+                  </>
+                ) : (
+                  <span>Place Order</span>
+                )}
               </button>
 
               {!selectedAddress && (

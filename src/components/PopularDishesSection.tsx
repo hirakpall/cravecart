@@ -65,14 +65,14 @@ export default function PopularDishesSection({
           }`}
         >
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100/80 border border-orange-200/60 text-[#FF6B35] text-xs font-black uppercase tracking-wider mb-2.5">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF1EA] border border-[#FF6B35]/20 text-[#FF6B35] text-xs font-bold uppercase tracking-wider mb-2.5">
               <Flame className="w-3.5 h-3.5" />
               <span>Most Loved by Customers</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-black text-[#202020] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#202020] tracking-tight font-display">
               Popular Dishes
             </h2>
-            <p className="text-sm text-gray-500 font-medium mt-1.5">
+            <p className="text-sm text-[#6B7280] font-medium mt-1.5">
               Showing {filtered.length} trending dish
               {filtered.length !== 1 ? "es" : ""} ready for immediate preparation
             </p>
@@ -84,10 +84,10 @@ export default function PopularDishesSection({
               <button
                 key={f}
                 onClick={() => setDietFilter(f)}
-                className={`px-4 py-2 rounded-full text-xs font-black transition-all duration-150 shadow-2xs ${
+                className={`px-4 py-2 rounded-full text-xs font-semibold transition-all duration-150 ${
                   dietFilter === f
-                    ? "btn-primary text-white shadow-glow"
-                    : "bg-white border border-[#F0E4D8] text-gray-700 hover:border-[#FF6B35] hover:text-[#FF6B35]"
+                    ? "bg-[#FF6B35] text-white shadow-xs"
+                    : "bg-white border border-[#F0E4D8] text-[#202020] hover:border-[#FF6B35] hover:text-[#FF6B35]"
                 }`}
               >
                 {f === "Veg" ? (

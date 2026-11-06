@@ -3,7 +3,7 @@
 export interface Category {
   id: string;
   name: string;
-  emoji: string;
+  emoji?: string;
   imageUrl: string;
   color: string;
 }
@@ -35,6 +35,7 @@ export interface Dish {
   imageUrl: string;
   category: string;
   restaurantName: string;
+  restaurantId?: string;
   isVeg: boolean;
   isBestseller?: boolean;
   isSpicy?: boolean;
@@ -46,56 +47,48 @@ export const categories: Category[] = [
   {
     id: "pizza",
     name: "Pizza",
-    emoji: "🍕",
     imageUrl: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=200&h=200&fit=crop&auto=format",
     color: "#FF6B35",
   },
   {
     id: "burgers",
     name: "Burgers",
-    emoji: "🍔",
     imageUrl: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=200&h=200&fit=crop&auto=format",
     color: "#FF9F1C",
   },
   {
     id: "indian",
     name: "Indian",
-    emoji: "🍛",
     imageUrl: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=200&h=200&fit=crop&auto=format",
     color: "#F4A261",
   },
   {
     id: "chinese",
     name: "Chinese",
-    emoji: "🥡",
     imageUrl: "https://images.unsplash.com/photo-1563245372-f21724e3856d?w=200&h=200&fit=crop&auto=format",
     color: "#E76F51",
   },
   {
     id: "desserts",
     name: "Desserts",
-    emoji: "🍰",
     imageUrl: "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=200&h=200&fit=crop&auto=format",
     color: "#E9C46A",
   },
   {
     id: "healthy",
     name: "Healthy",
-    emoji: "🥗",
     imageUrl: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=200&h=200&fit=crop&auto=format",
     color: "#2A9D8F",
   },
   {
     id: "biryani",
     name: "Biryani",
-    emoji: "🍚",
     imageUrl: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=200&h=200&fit=crop&auto=format",
     color: "#264653",
   },
   {
     id: "beverages",
     name: "Beverages",
-    emoji: "🥤",
     imageUrl: "https://images.unsplash.com/photo-1544145945-f90425340c7e?w=200&h=200&fit=crop&auto=format",
     color: "#9B72CF",
   },

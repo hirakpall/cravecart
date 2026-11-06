@@ -37,10 +37,10 @@ export default function DishCard({ dish, index, visible }: DishCardProps) {
 
   return (
     <article
-      className={`group bg-white rounded-[26px] overflow-hidden border border-[#F0E4D8]/90 shadow-premium shadow-premium-hover flex flex-col justify-between transition-all duration-300 ${
-        visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+      className={`group bg-white rounded-2xl overflow-hidden border border-[#F0E4D8] shadow-xs hover:shadow-md hover:-translate-y-1 flex flex-col justify-between transition-all duration-300 ${
+        visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
       }`}
-      style={{ transitionDelay: `${index * 50}ms` }}
+      style={{ transitionDelay: `${index * 40}ms` }}
     >
       <div>
         {/* Cover Image Frame */}

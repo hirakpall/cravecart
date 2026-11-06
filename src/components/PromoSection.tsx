@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useEffect, useState } from "react";
+import Link from "next/link";
 import { ArrowRight, Tag, Zap, Gift, Users } from "lucide-react";
 
 export default function PromoSection() {
@@ -67,10 +68,13 @@ export default function PromoSection() {
                       CRAVE40
                     </span>
                   </div>
-                  <button className="flex items-center gap-2 px-6 py-3 btn-primary text-white font-bold rounded-2xl text-sm">
+                  <Link
+                    href="/search"
+                    className="flex items-center gap-2 px-6 py-3 bg-[#FF6B35] hover:bg-[#E85A26] text-white font-semibold rounded-full text-sm shadow-sm transition-all"
+                  >
                     Order Now
                     <ArrowRight className="w-4 h-4" />
-                  </button>
+                  </Link>
                 </div>
 
                 {/* Fine print */}

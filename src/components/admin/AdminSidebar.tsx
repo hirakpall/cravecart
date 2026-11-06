@@ -9,13 +9,11 @@ import {
   UtensilsCrossed,
   Store,
   BarChart3,
-  Flame,
-  ArrowUpRight,
-  LogOut,
-  ShieldCheck,
-  ChevronRight,
-  Terminal,
   Star,
+  Settings,
+  LogOut,
+  Terminal,
+  ArrowUpRight,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { supabase } from "@/lib/supabase";
@@ -33,15 +31,15 @@ interface AdminSidebarProps {
 
 const NAV_ITEMS = [
   {
-    label: "Overview",
+    label: "Dashboard",
     href: "/admin",
     icon: LayoutDashboard,
     exact: true,
   },
   {
-    label: "Orders",
-    href: "/admin/orders",
-    icon: ShoppingBag,
+    label: "Restaurants",
+    href: "/admin/restaurants",
+    icon: Store,
     exact: false,
   },
   {
@@ -51,9 +49,9 @@ const NAV_ITEMS = [
     exact: false,
   },
   {
-    label: "Restaurants",
-    href: "/admin/restaurants",
-    icon: Store,
+    label: "Orders",
+    href: "/admin/orders",
+    icon: ShoppingBag,
     exact: false,
   },
   {
@@ -98,41 +96,34 @@ export default function AdminSidebar({
     }
   };
 
-  const displayName = adminProfile?.full_name || adminProfile?.email?.split("@")[0] || "Admin";
+  const displayName =
+    adminProfile?.full_name || adminProfile?.email?.split("@")[0] || "Admin";
 
   return (
-    <aside className="w-64 bg-white border-r border-gray-100 flex flex-col h-full select-none">
+    <aside className="w-64 bg-[#202020] text-white flex flex-col h-full select-none border-r border-[#2d2d2d]">
       {/* Brand & Portal Header */}
-      <div className="p-5 border-b border-gray-100 flex items-center justify-between">
+      <div className="p-6 flex items-center justify-between">
         <Link
           href="/admin"
           onClick={handleLinkClick}
-          className="flex items-center gap-2.5 group"
+          className="flex items-center gap-3 group"
         >
-          <div className="relative w-9 h-9 bg-orange-gradient rounded-xl flex items-center justify-center shadow-md group-hover:scale-105 transition-transform duration-200">
-            <Flame className="w-5 h-5 text-white" />
+          {/* CraveCart Logo Mark */}
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#FF6B35] to-[#FF8C5A] flex items-center justify-center shadow-md shadow-[#FF6B35]/25 group-hover:scale-105 transition-transform duration-200">
+            <span className="font-extrabold text-white text-xl leading-none font-display">
+              C
+            </span>
           </div>
           <div>
-            <div className="flex items-center gap-1.5">
-              <span className="text-lg font-black tracking-tight text-[#202020]">
-                CRAVE<span className="text-[#FF6B35]">CART</span>
-              </span>
-            </div>
-            <div className="flex items-center gap-1">
-              <span className="text-[10px] bg-orange-100 text-[#FF6B35] font-extrabold px-1.5 py-0.2 rounded-md uppercase tracking-wider">
-                Admin Portal
-              </span>
-            </div>
+            <span className="text-xl font-bold tracking-tight text-white font-display">
+              CraveCart
+            </span>
           </div>
         </Link>
       </div>
 
       {/* Navigation Links */}
-      <nav className="flex-1 p-4 space-y-1.5 overflow-y-auto">
-        <div className="px-3 py-1.5 text-[11px] font-bold text-gray-400 uppercase tracking-wider">
-          Management
-        </div>
-
+      <nav className="flex-1 px-4 py-2 space-y-1.5 overflow-y-auto">
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           const isActive = item.exact
@@ -144,70 +135,63 @@ export default function AdminSidebar({
               key={item.href}
               href={item.href}
               onClick={handleLinkClick}
-              className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-150 ${
+              className={`flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-150 ${
                 isActive
-                  ? "bg-[#FF6B35] text-white shadow-md shadow-orange-500/25 font-bold"
-                  : "text-gray-600 hover:text-[#202020] hover:bg-orange-50/60"
+                  ? "bg-[#FF6B35] text-white font-semibold shadow-md shadow-[#FF6B35]/25"
+                  : "text-gray-400 hover:text-white hover:bg-white/5"
               }`}
             >
-              <div className="flex items-center gap-3">
-                <Icon
-                  className={`w-4 h-4 ${
-                    isActive ? "text-white" : "text-gray-400 group-hover:text-[#FF6B35]"
-                  }`}
-                />
-                <span>{item.label}</span>
-              </div>
-              {isActive && <ChevronRight className="w-3.5 h-3.5 text-white/80" />}
+              <Icon
+                className={`w-4 h-4 ${
+                  isActive ? "text-white" : "text-gray-400 group-hover:text-white"
+                }`}
+              />
+              <span>{item.label}</span>
             </Link>
           );
         })}
 
-        <div className="pt-4 px-3 py-1.5 text-[11px] font-bold text-gray-400 uppercase tracking-wider">
-          Quick Access
-        </div>
-
+        {/* Developer Console (if owner) */}
         {isDeveloperOwner && (
           <Link
             href="/developer"
             onClick={handleLinkClick}
-            className="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold text-cyan-700 bg-cyan-50 hover:bg-cyan-100/80 border border-cyan-200/60 transition-colors mb-1"
+            className="flex items-center justify-between px-4 py-2.5 rounded-xl text-xs font-semibold text-cyan-400 hover:text-cyan-300 hover:bg-cyan-950/40 border border-cyan-800/40 transition-colors mt-2"
           >
             <div className="flex items-center gap-2.5">
-              <Terminal className="w-4 h-4 text-cyan-600" />
-              <span>Developer Console</span>
+              <Terminal className="w-4 h-4 text-cyan-400" />
+              <span>Developer</span>
             </div>
-            <ArrowUpRight className="w-3.5 h-3.5 text-cyan-600" />
+            <ArrowUpRight className="w-3.5 h-3.5 text-cyan-400" />
           </Link>
         )}
 
+        {/* Customer Storefront Link */}
         <Link
           href="/"
           target="_blank"
-          className="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-gray-600 hover:text-[#FF6B35] hover:bg-orange-50/60 transition-colors"
+          className="flex items-center justify-between px-4 py-2.5 rounded-xl text-xs font-medium text-gray-400 hover:text-white hover:bg-white/5 transition-colors"
         >
           <div className="flex items-center gap-3">
-            <Store className="w-4 h-4 text-gray-400" />
+            <Store className="w-4 h-4 text-gray-500" />
             <span>Customer Storefront</span>
           </div>
-          <ArrowUpRight className="w-3.5 h-3.5 text-gray-400" />
+          <ArrowUpRight className="w-3.5 h-3.5 text-gray-500" />
         </Link>
       </nav>
 
-      {/* Admin User Footer Card */}
-      <div className="p-4 border-t border-gray-100 bg-[#FFF9F3]/60">
-        <div className="flex items-center justify-between mb-3">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#FF6B35] to-amber-500 text-white flex items-center justify-center font-bold text-xs shadow-sm flex-shrink-0">
-              <ShieldCheck className="w-4 h-4" />
+      {/* Admin User Footer Card & Sign Out */}
+      <div className="p-4 border-t border-[#2e2e2e] space-y-3">
+        <div className="flex items-center gap-3 px-2">
+          <div className="w-9 h-9 rounded-xl bg-[#2e2e2e] text-[#FF6B35] flex items-center justify-center font-bold text-xs border border-white/5 flex-shrink-0">
+            {displayName.charAt(0).toUpperCase()}
+          </div>
+          <div className="min-w-0 flex-1">
+            <div className="text-xs font-semibold text-white truncate">
+              {displayName}
             </div>
-            <div className="min-w-0">
-              <div className="text-xs font-bold text-[#202020] truncate">
-                {displayName}
-              </div>
-              <div className="text-[10px] text-gray-500 truncate flex items-center gap-1">
-                <span>{adminProfile?.email}</span>
-              </div>
+            <div className="text-[10px] text-gray-400 truncate">
+              {adminProfile?.email}
             </div>
           </div>
         </div>
@@ -218,10 +202,10 @@ export default function AdminSidebar({
             await signOut();
             window.location.href = "/admin/login";
           }}
-          className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-bold text-red-600 bg-red-50 hover:bg-red-100/70 border border-red-100 transition-colors"
+          className="w-full flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-medium text-gray-400 hover:text-red-400 hover:bg-white/5 transition-colors"
         >
-          <LogOut className="w-3.5 h-3.5" />
-          <span>Sign Out</span>
+          <LogOut className="w-4 h-4" />
+          <span>Logout</span>
         </button>
       </div>
     </aside>

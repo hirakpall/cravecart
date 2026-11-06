@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useRef, useEffect, useState } from "react";
-import { Search, Store, Sparkles, Filter } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Store, Search } from "lucide-react";
 import { restaurants as fallbackRestaurants, type Restaurant } from "@/lib/data";
 import RestaurantCard from "./RestaurantCard";
 
@@ -66,7 +67,7 @@ export default function RestaurantSection({
           }`}
         >
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100/80 border border-orange-200/60 text-[#FF6B35] text-xs font-black uppercase tracking-wider mb-2.5">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF1EA] border border-[#FF6B35]/20 text-[#FF6B35] text-xs font-bold uppercase tracking-wider mb-2.5">
               <Store className="w-3.5 h-3.5" />
               <span>
                 {selectedCategory
@@ -74,30 +75,38 @@ export default function RestaurantSection({
                   : "Handpicked Kitchens"}
               </span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-black text-[#202020] tracking-tight">
-              Featured Restaurants
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#202020] tracking-tight font-display">
+              Top Restaurants
             </h2>
-            <p className="text-sm text-gray-500 font-medium mt-1.5">
-              Showing {filtered.length} verified dining partner
+            <p className="text-sm text-[#6B7280] font-medium mt-1.5">
+              Showing {filtered.length} verified culinary destination
               {filtered.length !== 1 ? "s" : ""} delivering to your doorstep
             </p>
           </div>
 
-          {/* Filter Pills */}
-          <div className="flex items-center gap-2 flex-wrap">
+          {/* Filter Pills & View All */}
+          <div className="flex items-center gap-2.5 flex-wrap">
             {(["All", "Top Rated", "Free Delivery"] as const).map((filter) => (
               <button
                 key={filter}
                 onClick={() => setFilterType(filter)}
-                className={`px-4 py-2 rounded-full text-xs font-black transition-all duration-150 shadow-2xs ${
+                className={`px-4 py-2 rounded-full text-xs font-semibold transition-all duration-150 ${
                   filterType === filter
-                    ? "btn-primary text-white shadow-glow"
-                    : "bg-white border border-[#F0E4D8] text-gray-700 hover:border-[#FF6B35] hover:text-[#FF6B35]"
+                    ? "bg-[#FF6B35] text-white shadow-xs"
+                    : "bg-white border border-[#F0E4D8] text-[#202020] hover:border-[#FF6B35] hover:text-[#FF6B35]"
                 }`}
               >
                 {filter}
               </button>
             ))}
+
+            <Link
+              href="/search"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold text-[#FF6B35] hover:bg-[#FFF1EA] transition-colors"
+            >
+              <span>View All</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
         </div>
 

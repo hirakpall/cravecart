@@ -73,24 +73,22 @@ export default function Footer() {
           {/* Brand */}
           <div className="col-span-2 lg:col-span-2 space-y-5">
             {/* Logo */}
-            <div className="flex items-center gap-2">
-              <div className="w-10 h-10 bg-orange-gradient rounded-xl flex items-center justify-center shadow-lg">
-                <Flame className="w-5 h-5 text-white" />
-                <UtensilsCrossed className="w-3 h-3 text-white/70 absolute" />
+            <div className="flex items-center gap-2.5">
+              <div className="w-9 h-9 rounded-full bg-[#FF6B35] flex items-center justify-center text-white font-extrabold text-base shadow-sm">
+                <span className="font-display">C</span>
               </div>
               <div>
-                <span className="text-xl font-black tracking-tight">
-                  CRAVE<span className="text-[#FF6B35]">CART</span>
+                <span className="text-xl font-bold tracking-tight text-white font-display">
+                  Crave<span className="text-[#FF6B35]">Cart</span>
                 </span>
-                <div className="text-[9px] text-[#FF6B35] font-semibold tracking-widest uppercase">
-                  Delivered Fresh
+                <div className="text-[10px] text-gray-400 font-medium tracking-wide">
+                  Modern. Fast. Reliable.
                 </div>
               </div>
             </div>
 
-            <p className="text-gray-400 text-sm leading-relaxed max-w-xs">
-              CraveCart brings you the finest food from the best restaurants right to your doorstep.
-              Taste the city without leaving home.
+            <p className="text-gray-400 text-sm leading-relaxed max-w-sm">
+              A premium food delivery experience, built for everyone. Order from top restaurants and enjoy fresh, delicious meals at home.
             </p>
 
             {/* Contact */}

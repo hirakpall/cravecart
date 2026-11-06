@@ -174,10 +174,10 @@ function ResetPasswordContent() {
       {/* Brand Header */}
       <div className="text-center mb-8">
         <Link href="/" className="inline-flex items-center gap-2.5 mb-4 group">
-          <div className="w-11 h-11 rounded-2xl bg-[#FF6B35] flex items-center justify-center text-white shadow-md shadow-orange-500/20 group-hover:scale-105 transition-transform duration-200">
-            <Flame className="w-6 h-6" />
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#FF6B35] to-[#FF8C5A] flex items-center justify-center text-white font-extrabold text-xl shadow-md shadow-[#FF6B35]/25 group-hover:scale-105 transition-transform duration-200 font-display">
+            C
           </div>
-          <span className="text-2xl font-black text-[#202020] tracking-tight">
+          <span className="text-2xl font-bold text-[#202020] tracking-tight font-display">
             Crave<span className="text-[#FF6B35]">Cart</span>
           </span>
         </Link>
