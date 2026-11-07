@@ -258,7 +258,7 @@ The application should now be running locally.
 
 ---
 
-## 🧪 Development & Validation
+## Development & Validation
 
 ### TypeScript Validation
 
