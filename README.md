@@ -237,24 +237,7 @@ Production environment variables should be configured through Vercel Project Set
 
 ---
 
-## Environment Variables & Security
 
-CraveCart uses environment variables to configure its connection to Supabase.
-
-| Variable | Description |
-|---|---|
-| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase public anon/publishable key |
-
-The `.env.local` file must remain excluded from Git.
-
-Never expose:
-- Supabase service-role keys.
-- Database passwords.
-- Private API keys.
-- Authentication secrets.
-
-Public Supabase keys are not a replacement for proper database security. Row Level Security policies must remain enabled and correctly configured.
 
 ---
 
